@@ -9,3 +9,6 @@
 
 /* Accessible search labels and static language links */
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.languages .language-link{display:inline-block;padding:5px;color:#667c8a}.languages .language-link[aria-current="page"]{color:var(--navy);font-weight:bold;border-bottom:1px solid var(--navy)}
+
+/* ANTI-YAMADA origin story */
+.brand-story{border-top:1px solid var(--line);padding-top:24px;margin-top:26px;margin-bottom:24px}.brand-story .eyebrow{margin-bottom:8px}.fashion .brand-story h4{margin-top:0;margin-bottom:10px}
