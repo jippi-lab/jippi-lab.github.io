@@ -42,6 +42,18 @@ if (GOOGLE_PLAY_URL.startsWith('https://play.google.com/store/apps/details?')) {
     status.textContent = messages[lang].loading;
     const timeout = window.setTimeout(unavailable, 15000);
     function render() {
+      // Render independently: a failed timeline must never hide the follow button.
+      const follow = document.querySelector('.x-follow');
+      if (follow && window.twttr && window.twttr.widgets) {
+        window.twttr.widgets.createFollowButton('JippiLabp4s9', follow.querySelector('.x-follow-host'), {
+          lang, size: 'large', showCount: false, dnt: true
+        }).then(frame => {
+          if (frame) {
+            frame.title = lang === 'ja' ? 'Xでじっぴラボをフォロー' : 'Follow Jippi Lab on X';
+            follow.querySelector('.x-follow-fallback').hidden = true;
+          }
+        }).catch(() => { /* The ordinary follow link stays visible on failure. */ });
+      }
       if (!window.twttr || !window.twttr.widgets) {
         window.clearTimeout(timeout);
         unavailable();
