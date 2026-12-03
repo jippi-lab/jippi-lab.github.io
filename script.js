@@ -1,5 +1,30 @@
 // Set the official Google Play URL here after the public release. Leave empty during testing.
 const GOOGLE_PLAY_URL = '';
+// App preview variants. To add the English video, set en.src/en.poster below.
+// Japanese is the explicit fallback until the English version is available.
+(() => {
+  const video = document.getElementById('kotobagari-video');
+  if (!video) return;
+  const variants = {
+    ja: { src: '/assets/videos/kotobagari-ja.mp4', poster: '/assets/videos/kotobagari-ja-poster.jpg' },
+    en: { src: '', poster: '' }
+  };
+  const language = document.documentElement.lang === 'en' ? 'en' : 'ja';
+  const selectedLanguage = variants[language].src ? language : 'ja';
+  const selected = variants[selectedLanguage];
+  const source = video.querySelector('source');
+  if (source.getAttribute('src') !== selected.src) {
+    source.setAttribute('src', selected.src);
+    video.poster = selected.poster || variants.ja.poster;
+    document.querySelector('.app-video-file').href = selected.src;
+    video.querySelector('a').href = selected.src;
+    video.load(); // preload="none" remains in force; this never starts playback.
+  }
+  const badge = document.getElementById('app-video-language');
+  if (selectedLanguage === 'en') {
+    badge.textContent = language === 'en' ? 'English version · No audio' : '英語版・音声なし';
+  }
+})();
 // Both languages are pre-rendered at stable, crawlable URLs.
 // Keep the current section when switching language; ordinary links also work without JS.
 document.querySelectorAll('.language-link').forEach(link => {
