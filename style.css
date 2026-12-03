@@ -15,3 +15,5 @@
 
 /* Official X timeline, loaded when near the viewport */
 .latest-news{margin-bottom:70px}.latest-news>p{font-size:15px}.x-feed-shell{max-width:760px;margin:25px auto 0;padding:24px}.x-feed{height:500px;position:relative;overflow:hidden;min-width:0}.x-feed-host{width:100%;height:500px}.x-feed-host iframe{max-width:100%;border:0}.x-feed-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:25px;text-align:center;color:#617081;font-size:14px;margin:0;pointer-events:none}.x-feed-status[hidden]{display:none}.x-feed-shell>.button{margin-top:20px}@media(max-width:560px){.latest-news{margin-bottom:40px}.x-feed-shell{padding:15px}.x-feed-shell>.button{font-size:12px}}
+/* Collapse only failed timelines; a later successful load restores the full feed. */
+.x-feed[data-state="unavailable"]{height:auto}.x-feed[data-state="unavailable"] .x-feed-host{display:none}.x-feed[data-state="unavailable"] .x-feed-status{position:static;display:block;padding:0;text-align:left}
