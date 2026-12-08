@@ -32,3 +32,6 @@
 .app-video-file{font-size:14px;margin-top:10px}
 @media(max-width:800px){.app-video{padding:28px 25px 32px}}
 @media(max-width:560px){.app-video h4{font-size:20px}.app-video-caption{font-size:16px}.app-video-heading{align-items:flex-start;flex-direction:column}}
+
+/* Additional ANTI-YAMADA releases, in release order */
+.theme-song .song-jacket{display:block;width:240px;max-width:100%;margin:16px 0 20px}.theme-song .song-jacket img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}.theme-song .song-release{font-size:14px;margin-bottom:12px}.theme-song>p:not(.eyebrow):not(.song-release){font-size:16px}
